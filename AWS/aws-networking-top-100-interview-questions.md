@@ -6,22 +6,23 @@ This README covers 100 AWS networking interview questions with practical, interv
 
 ## Table of Contents
 
-- [Section 1: AWS Networking Fundamentals (1–10)](#section-1-aws-networking-fundamentals-1-10)
-- [Section 2: Subnets, Routing and Gateways (11–20)](#section-2-subnets-routing-and-gateways-11-20)
-- [Section 3: Security Groups and Network ACLs (21–30)](#section-3-security-groups-and-network-acls-21-30)
-- [Section 4: VPC Peering and Connectivity (31–40)](#section-4-vpc-peering-and-connectivity-31-40)
-- [Section 5: Elastic Load Balancing and DNS (41–50)](#section-5-elastic-load-balancing-and-dns-41-50)
-- [Section 6: VPC Endpoints and Private Connectivity (51–60)](#section-6-vpc-endpoints-and-private-connectivity-51-60)
-- [Section 7: Advanced VPC Networking (61–70)](#section-7-advanced-vpc-networking-61-70)
-- [Section 8: Hybrid Cloud and Network Security (71–80)](#section-8-hybrid-cloud-and-network-security-71-80)
-- [Section 9: AWS Networking Troubleshooting Scenarios (81–90)](#section-9-aws-networking-troubleshooting-scenarios-81-90)
-- [Section 10: AWS Networking with Docker, ECS and EKS (91–100)](#section-10-aws-networking-with-docker-ecs-and-eks-91-100)
-- [Important AWS Networking Ports](#important-aws-networking-ports)
-- [Quick Revision: Important AWS Networking Services](#quick-revision-important-aws-networking-services)
-- [How to Prepare](#how-to-prepare-these-100-questions)
+
+## Table of Contents
 
 - [Section 1: AWS Networking Fundamentals (1–10)](#section-1-aws-networking-fundamentals-110)
 - [Section 2: Subnets, Routing and Gateways (11–20)](#section-2-subnets-routing-and-gateways-1120)
+- [Section 3: Security Groups and Network ACLs (21–30)](#section-3-security-groups-and-network-acls-2130)
+- [Section 4: VPC Peering and Connectivity (31–40)](#section-4-vpc-peering-and-connectivity-3140)
+- [Section 5: Elastic Load Balancing and DNS (41–50)](#section-5-elastic-load-balancing-and-dns-4150)
+- [Section 6: VPC Endpoints and Private Connectivity (51–60)](#section-6-vpc-endpoints-and-private-connectivity-5160)
+- [Section 7: Advanced VPC Networking (61–70)](#section-7-advanced-vpc-networking-6170)
+- [Section 8: Hybrid Cloud and Network Security (71–80)](#section-8-hybrid-cloud-and-network-security-7180)
+- [Section 9: AWS Networking Troubleshooting Scenarios (81–90)](#section-9-aws-networking-troubleshooting-scenarios-8190)
+- [Section 10: AWS Networking with Docker, ECS and EKS (91–100)](#section-10-aws-networking-with-docker-ecs-and-eks-91100)
+- [Important AWS Networking Ports](#important-aws-networking-ports)
+- [Quick Revision: Important AWS Networking Services](#quick-revision-important-aws-networking-services)
+- [How to Prepare](#how-to-prepare)
+
 
 ---
 
