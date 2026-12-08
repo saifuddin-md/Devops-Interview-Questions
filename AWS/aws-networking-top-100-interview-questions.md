@@ -461,6 +461,23 @@ It supports private connectivity to many AWS services and supported endpoint ser
 | No additional endpoint charge | Generally has hourly and data processing charges |
 | Does not use AWS PrivateLink | Uses AWS PrivateLink |
 
+**Interface Endpoint vs Gateway Endpoint**
+
+| Configuration | Interface Endpoint | Gateway Endpoint |
+|---|---|---|
+| Attached to | Subnets | Route tables |
+| Creates ENI | Yes | No |
+| Private IP | Yes | No endpoint ENI |
+| Security Group | Yes | No |
+| Examples | ECR, ECS, CloudWatch | S3, DynamoDB |
+
+
+### Easy Way to Remember
+
+- **Interface Endpoint = Subnet + ENI + Private IP + Security Group**
+- **Gateway Endpoint = Route Table + Prefix List Route**
+
+
 ### Q56. What is AWS PrivateLink?
 
 AWS PrivateLink provides private connectivity between VPCs and supported services without exposing traffic to the public internet.
