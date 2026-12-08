@@ -20,6 +20,9 @@ This README covers 100 AWS networking interview questions with practical, interv
 - [Quick Revision: Important AWS Networking Services](#quick-revision-important-aws-networking-services)
 - [How to Prepare](#how-to-prepare-these-100-questions)
 
+- [Section 1: AWS Networking Fundamentals (1–10)](#section-1-aws-networking-fundamentals-110)
+- [Section 2: Subnets, Routing and Gateways (11–20)](#section-2-subnets-routing-and-gateways-1120)
+
 ---
 
 ## Section 1: AWS Networking Fundamentals (1–10)
@@ -471,6 +474,7 @@ It supports private connectivity to many AWS services and supported endpoint ser
 | Security Group | Yes | No |
 | Examples | ECR, ECS, CloudWatch | S3, DynamoDB |
 
+- **We create them centrally under VPC → Endpoints, and associate them with VPC, subnets or route tables as appropriate.**
 
 ### Easy Way to Remember
 
