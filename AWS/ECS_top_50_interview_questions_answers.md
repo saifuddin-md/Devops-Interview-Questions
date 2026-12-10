@@ -37,36 +37,35 @@ The main components are:
 
 1.  **Cluster:** A logical grouping of ECS resources.
 2.  **Task Definition:** A blueprint that defines how containers should
-    run.
-3.  **Task:** A running instance of a task definition.
-4.  **Service:** Maintains the desired number of running tasks.
+    run. (similar to **Pod Spec**).
+3.  **Task:** A running instance of a task definition. (similar to **Pod**)
+4.  **Service:** Maintains/Ensures the desired number of running tasks. (similar to **Deployment**)
 5.  **Container:** The application process running inside a container.
 
 ### 4. What is an ECS Cluster?
 
-An ECS Cluster is a logical grouping of resources used to run and manage
-containerized applications. For example, we can create a cluster called
-`production-cluster` and run multiple application services inside it.
+An ECS Cluster is a logical grouping of resources used to run and manage containerized applications. For example, we can create a cluster called `production-cluster` and run multiple application services inside it.
 
 ### 5. What is an ECS Task Definition?
 
-A Task Definition is a blueprint that defines how ECS should run
-containers. It includes: - Docker image. - CPU and memory. - Container
-ports. - Environment variables. - IAM roles. - Logging configuration. -
-Networking-related settings.
+A Task Definition is a blueprint that defines how ECS should run containers. 
+
+It includes: 
+- Docker image.
+- CPU and memory.
+- Container ports.
+- Environment variables.
+- IAM roles.
+- Logging configuration.
+- Networking-related settings.
 
 ### 6. What is an ECS Task?
 
-An ECS Task is a running instance of a task definition. For example, if
-we create a task definition using an Nginx Docker image and run it, ECS
-starts a task that runs the Nginx container.
+An ECS Task is a running instance of a task definition. For example, if we create a task definition using an Nginx Docker image and run it, ECS starts a task that runs the Nginx container.
 
 ### 7. What is an ECS Service?
 
-An ECS Service manages and maintains the desired number of running
-tasks. For example, if we configure the desired count as 3, ECS tries to
-maintain three running tasks. If one task stops unexpectedly, ECS
-attempts to launch a replacement task.
+An ECS Service manages and maintains the desired number of running tasks. For example, if we configure the desired count as 3, ECS tries to maintain three running tasks. If one task stops unexpectedly, ECS attempts to launch a replacement task.
 
 ### 8. What is the difference between ECS Task and ECS Service?
 
@@ -88,10 +87,7 @@ ECS also supports capacity providers to manage compute capacity.
 
 ### 10. What is AWS Fargate?
 
-AWS Fargate is a serverless compute engine for containers. It allows us
-to run containers without provisioning or managing EC2 instances. We
-define CPU, memory, networking, and container configuration, and AWS
-manages the underlying infrastructure.
+AWS Fargate is a serverless compute engine for containers. It allows us to run containers without provisioning or managing EC2 instances. We define CPU, memory, networking, and container configuration, and AWS manages the underlying infrastructure.
 
 ## Section 2: ECS EC2, Fargate and Architecture
 
@@ -127,49 +123,35 @@ and communicate according to the task networking configuration.
 
 ### 14. What is a task family in ECS?
 
-A task family is the name used to group different revisions of a task
-definition. For example, `myapp:1`, `myapp:2`, and `myapp:3` are
-revisions belonging to the `myapp` task definition family.
+A task family is the name used to group different revisions of a task definition. For example, `myapp:1`, `myapp:2`, and `myapp:3` are revisions belonging to the `myapp` task definition family.
 
 ### 15. What is a task definition revision?
 
-Whenever we create a new revision of an existing task definition, ECS
-assigns a new revision number. For example, if we change the Docker
-image from version 1 to version 2, we can create a new task definition
-revision. The previous revision remains available.
+Whenever we create a new revision of an existing task definition, ECS assigns a new revision number. For example, if we change the Docker image from version 1 to version 2, we can create a new task definition revision. The previous revision remains available.
 
 ### 16. What is the difference between a standalone ECS task and an ECS service?
 
-A standalone task is started independently and is not managed by an ECS
-service. An ECS service maintains a desired number of tasks and can
+A standalone task is started independently and is not managed by an ECS service. An ECS service maintains a desired number of tasks and can
 replace failed tasks.
 
-Examples: - **Standalone task:** Running a one-time migration or batch
-job. - **ECS service:** Running a web application that should remain
-available.
+Examples: 
+- **Standalone task:** Running a one-time migration or batch job.
+- - **ECS service:** Running a web application that should remain available.
 
 ### 17. What is an ECS capacity provider?
 
-A capacity provider manages the compute capacity used by ECS tasks. It
-helps ECS determine where and how to run tasks. For example, we can
-configure an EC2 capacity provider using an Auto Scaling Group or use
-Fargate capacity providers.
+A capacity provider manages the compute capacity used by ECS tasks. It helps ECS determine where and how to run tasks. For example, we can configure an EC2 capacity provider using an Auto Scaling Group or use Fargate capacity providers.
 
 ### 18. What is the difference between ECS and Docker?
 
 Docker is a containerization platform used to build and run containers.
-ECS is a container orchestration service used to manage and scale
-containers across infrastructure. For example, we build an application
-image using Docker and deploy that image using ECS.
+ECS is a container orchestration service used to manage and scale containers across infrastructure. For example, we build an application image using Docker and deploy that image using ECS.
 
 ## Section 3: ECR, IAM and Security
 
 ### 19. What is Amazon ECR?
 
-Amazon Elastic Container Registry (ECR) is a fully managed container
-image registry provided by AWS. We use ECR to store and manage Docker
-images. ECS can pull container images from ECR and use them to start
-tasks.
+Amazon Elastic Container Registry (ECR) is a fully managed container image registry provided by AWS. We use ECR to store and manage Docker images. ECS can pull container images from ECR and use them to start tasks.
 
 ### 20. How do you deploy a Docker image from ECR to ECS?
 
@@ -194,8 +176,9 @@ and retrieving secrets referenced in the task definition.
 inside the container. For example, if my application needs to upload
 files to S3, I attach an IAM Task Role with the required S3 permissions.
 
-Remember: - Execution Role = ECS agent and task startup operations. -
-Task Role = Application permissions.
+Remember: 
+- Execution Role = ECS agent and task startup operations.
+- Task Role = Application permissions.
 
 ### 22. How do you securely manage secrets in ECS?
 
@@ -219,12 +202,15 @@ role.
 
 ### 25. How do you secure an ECS application?
 
-We can secure ECS applications by: - Using IAM roles with
-least-privilege permissions. - Storing secrets in Secrets Manager. -
-Using security groups. - Running tasks in private subnets where
-appropriate. - Using HTTPS through an ALB. - Scanning container images
-for vulnerabilities. - Using private ECR repositories. - Keeping
-container images and dependencies updated.
+We can secure ECS applications by: 
+- Using IAM roles with least-privilege permissions.
+- Storing secrets in Secrets Manager.
+- Using security groups.
+- Running tasks in private subnets where appropriate.
+- Using HTTPS through an ALB.
+- Scanning container images for vulnerabilities.
+- Using private ECR repositories.
+- Keeping container images and dependencies updated.
 
 ## Section 4: ECS Networking and Load Balancing
 
@@ -339,19 +325,13 @@ capacity.
 
 ### 36. What happens if an ECS task stops unexpectedly?
 
-If an ECS task managed by a service stops unexpectedly, ECS attempts to
-launch a replacement task to maintain the desired count. For example, if
-the desired count is 3 and one task stops, ECS attempts to launch
-another task. We can check the stopped task reason and CloudWatch logs
-to identify the issue.
+If an ECS task managed by a service stops unexpectedly, ECS attempts to launch a replacement task to maintain the desired count. 
+For example, if the desired count is 3 and one task stops, ECS attempts to launch another task. We can check the stopped task reason and CloudWatch logs to identify the issue.
 
 ### 37. What is a rolling deployment in ECS?
 
-A rolling deployment gradually replaces the old application tasks with
-new application tasks. For example, if we have two running tasks and
-deploy a new application version, ECS gradually replaces the old tasks
-with the new version according to the deployment configuration. It helps
-maintain application availability during deployment.
+A rolling deployment gradually replaces the old application tasks with new application tasks. 
+For example, if we have two running tasks and deploy a new application version, ECS gradually replaces the old tasks with the new version according to the deployment configuration. It helps maintain application availability during deployment.
 
 ### 38. What is the ECS deployment circuit breaker?
 
